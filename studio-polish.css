@@ -129,3 +129,26 @@ body.water-page { background-color: #182a39; }
 }
 
 .water-page .pr-opening-copy { text-align: left; }
+
+/* Match the navigation accent on primary actions. */
+:is(.editorial-button, .studio-editorial-link, .contact-form button[type="submit"]) {
+  border-width: 1px;
+  border-style: solid;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+:is(.editorial-button, .contact-form button[type="submit"]) {
+  border-color: transparent;
+}
+
+:is(.editorial-button, .studio-editorial-link, .contact-form button[type="submit"]):not(:disabled):is(:hover, :focus-visible) {
+  background-color: #559eff;
+  border-color: #a9cfff;
+  color: #0c2033;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.editorial-button, .studio-editorial-link, .contact-form button[type="submit"]) {
+    transition: none;
+  }
+}
