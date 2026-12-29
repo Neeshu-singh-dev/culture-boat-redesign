@@ -130,25 +130,33 @@ body.water-page { background-color: #182a39; }
 
 .water-page .pr-opening-copy { text-align: left; }
 
-/* Match the navigation accent on primary actions. */
-:is(.editorial-button, .studio-editorial-link, .contact-form button[type="submit"]) {
-  border-width: 1px;
-  border-style: solid;
-  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+/* Shared colors for showcase actions and carousel buttons. */
+:root {
+  --showcase-button-fill: #e0ecf1;
+  --showcase-button-ink: #182a39;
+  --showcase-button-hover-fill: #a9cfff;
+  --showcase-button-hover-ink: #0c2033;
 }
 
-:is(.editorial-button, .contact-form button[type="submit"]) {
-  border-color: transparent;
+:is(.editorial-button, .studio-editorial-link, .contact-form button[type="submit"], .pr-celebrity-prev, .pr-celebrity-next) {
+  background-color: var(--showcase-button-fill);
+  border: 1px solid var(--showcase-button-fill);
+  color: var(--showcase-button-ink);
 }
 
-:is(.editorial-button, .studio-editorial-link, .contact-form button[type="submit"]):not(:disabled):is(:hover, :focus-visible) {
-  background-color: #559eff;
-  border-color: #a9cfff;
-  color: #0c2033;
+:is(.editorial-button, .studio-editorial-link, .contact-form button[type="submit"], .pr-celebrity-prev, .pr-celebrity-next):not(:disabled, .swiper-button-disabled):is(:hover, :focus-visible) {
+  background-color: var(--showcase-button-hover-fill);
+  border-color: var(--showcase-button-hover-fill);
+  color: var(--showcase-button-hover-ink);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :is(.editorial-button, .studio-editorial-link, .contact-form button[type="submit"]) {
-    transition: none;
+:is(.editorial-button, .studio-editorial-link, .contact-form button[type="submit"], .pr-celebrity-prev, .pr-celebrity-next):focus-visible {
+  outline: 2px solid #f5f7fa;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.editorial-button, .studio-editorial-link, .contact-form button[type="submit"], .pr-celebrity-prev, .pr-celebrity-next) {
+    transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
   }
 }
