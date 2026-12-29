@@ -97,3 +97,35 @@ body.water-page { background-color: #182a39; }
 @supports (backdrop-filter: blur(3px)) {
   .water-page .editorial-paper .studio-feature { backdrop-filter: blur(3px); }
 }
+
+/* Shared outer grid and lead typography for the six showcase pages. */
+:root {
+  --showcase-content-width: min(82rem, 100% - clamp(2rem, 9vw, 9rem));
+  --showcase-title-size: clamp(2.5rem, 6vw, 6.5rem);
+  --showcase-body-size: clamp(1rem, 1.6vw, 1.25rem);
+}
+
+.water-page :is(.editorial-home-hero, .studio-main, .pr-opening, .editorial-placements, .pr-celebrity-slider, .pr-media-stylists, .pr-portfolio, .contact-shell),
+.water-page .editorial-paper {
+  width: var(--showcase-content-width);
+  max-width: none;
+  box-sizing: border-box;
+  margin-inline: auto;
+}
+
+.water-page :is(.editorial-paper, .editorial-placements) { padding-inline: 0; }
+
+.water-page main h1 {
+  font-size: var(--showcase-title-size);
+  line-height: .95;
+  letter-spacing: .025em;
+  overflow-wrap: break-word;
+}
+
+.water-page main :is(.editorial-home-deck, .studio-editorial-intro p, .social-intro p, .pr-opening-services, .contact-hero p) {
+  max-width: 44ch;
+  font-size: var(--showcase-body-size);
+  line-height: 1.55;
+}
+
+.water-page .pr-opening-copy { text-align: left; }
