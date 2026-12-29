@@ -90,8 +90,8 @@ body.water-page { background-color: #182a39; }
 
 .water-page .editorial-paper .studio-feature {
   padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid rgb(213 227 237 / 36%);
-  border-radius: .75rem;
+  border: 1px solid rgb(210 235 246 / 44%);
+  border-radius: 1rem .35rem 1rem .35rem;
   background: rgb(43 65 82 / 46%);
 }
 @supports (backdrop-filter: blur(3px)) {
