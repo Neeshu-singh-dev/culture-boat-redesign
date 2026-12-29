@@ -129,8 +129,7 @@ if (gallery) {
   gallery.addEventListener('dragstart', (event) => event.preventDefault());
 }
 
-if (document.body.matches('.home-page, .pr-page')) {
-  const isHomeCursor = document.body.classList.contains('home-page');
+if (document.body.classList.contains('water-page')) {
   const trailEnabled = window.matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
   const spacing = 46;
   let lastPoint = null;
@@ -150,11 +149,11 @@ if (document.body.matches('.home-page, .pr-page')) {
   function renderRing(timestamp) {
     ringFrame = null;
     const elapsed = previousFrame === null ? 16 : timestamp - previousFrame;
-    const step = 1 - Math.exp(-elapsed / (isHomeCursor ? 38 : 62));
+    const step = 1 - Math.exp(-elapsed / 62);
     ring.x += (pointer.x - ring.x) * step;
     ring.y += (pointer.y - ring.y) * step;
 
-    const centerStep = 1 - Math.exp(-elapsed / (isHomeCursor ? 14 : 24));
+    const centerStep = 1 - Math.exp(-elapsed / 24);
     center.x += (pointer.x - center.x) * centerStep;
     center.y += (pointer.y - center.y) * centerStep;
 

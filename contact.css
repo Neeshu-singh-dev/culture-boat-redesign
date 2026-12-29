@@ -63,11 +63,3 @@
   .contact-hero-copy { animation: contact-enter .65s ease-out both; }
 }
 @keyframes contact-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-
-.contact-page .homepage-cursor::before {
-  width: 48px;
-  height: 48px;
-  border-width: 2px;
-}
-.contact-page .homepage-cursor::after { width: 7px; height: 7px; }
-.contact-page .cursor-trail-dot { width: 56px; height: 56px; }
